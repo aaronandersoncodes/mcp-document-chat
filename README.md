@@ -88,4 +88,5 @@ This project started from course starter code for learning MCP, which provided t
 - Store documents in files so edits survive a restart.
 - Return a confirmation from `edit_document`, and report an error when the text to replace isn't found.
 - Handle a `/command` typed without a document name, which currently crashes.
+- Exit cleanly on Ctrl-D, which currently crashes with an `EOFError`.
 - Add tests for the server's tools and resources.
