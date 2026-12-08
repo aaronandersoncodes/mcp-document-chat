@@ -2,6 +2,8 @@ from pydantic import Field
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.prompts import base
 
+from tools.math import add
+
 mcp = FastMCP("DocumentMCP", log_level="ERROR")
 
 
@@ -40,6 +42,9 @@ def edit_document(
         raise ValueError(f"Doc with id {doc_id} not found")
     
     docs[doc_id] = docs[doc_id].replace(old_str, new_str)
+
+
+mcp.tool(name="add", description="Add two numbers and return the sum.")(add)
 # TODO: Write a resource to return all doc id's
 @mcp.resource(
     "docs://documents",
