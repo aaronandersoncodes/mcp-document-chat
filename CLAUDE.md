@@ -16,6 +16,10 @@ There are no tests, linter or formatter configured yet.
 
 Settings come from `.env` (see `.env.example`): `ANTHROPIC_API_KEY`, `CLAUDE_MODEL` (both asserted non-empty at import time in `main.py`), and `USE_UV` (`1` → server is started with `uv run mcp_server.py`, `0` → `python mcp_server.py`). Extra servers passed on the command line are always started with `uv run`, whatever `USE_UV` says.
 
+## Conventions
+
+- Always give function arguments appropriate type hints. For MCP tools and prompts this matters even more, because FastMCP generates the input schema Claude sees from those types.
+
 ## Architecture
 
 `main.py` starts `mcp_server.py` as a child process and talks to it over stdio JSON-RPC through `MCPClient` (`mcp_client.py`, an async context manager around `mcp.ClientSession`). Every client, the doc server and any extras, goes into a `clients` dict that is passed to the chat.
